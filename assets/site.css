@@ -65,34 +65,13 @@ h2 { font-family: 'Chewy', cursive; font-weight: 400; line-height: 1.1; letter-s
 .store-badges .badge img { height: 54px; }
 .play-badge {
   display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 16px 0 12px; border: 1px solid #A6A6A6; border-radius: 9px;
-  background: #000; color: #fff; cursor: pointer; font: 600 20px/1 'Poppins', sans-serif; text-align: left;
+  background: #000; color: #fff; cursor: pointer; text-decoration: none; font: 600 20px/1 'Poppins', sans-serif; text-align: left;
 }
 .play-badge:hover { background: #1a1a1a; }
 .play-badge svg { width: 28px; height: 28px; flex: none; }
 .play-badge small { display: block; font-size: 10px; font-weight: 400; letter-spacing: .2px; margin-bottom: 4px; }
 .hero .store-badges { margin-top: 2px; }
 
-.android-dialog {
-  margin: auto; width: min(440px, calc(100% - 32px)); padding: 30px 28px 24px; border: none; border-radius: 20px;
-  background: var(--papel); color: var(--noche); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.35);
-}
-.android-dialog::backdrop { background: rgba(33,50,66,.65); }
-.android-dialog h2 { font-size: 34px; color: var(--tapa); margin: 10px 0 6px; }
-.android-dialog > p { margin-bottom: 20px; text-wrap: pretty; }
-.dialog-play { width: 44px; height: 44px; }
-.dialog-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: none; border-radius: 50%; background: var(--tapa); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
-.android-form { text-align: left; }
-.android-form label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-.form-row { display: flex; gap: 8px; }
-.form-row input {
-  flex: 1; min-width: 0; font: inherit; padding: 11px 14px; border: 2px solid #C9D3DB; border-radius: 12px; background: #fff; color: var(--noche);
-}
-.form-row input:focus-visible { border-color: var(--tapa); outline: none; }
-.form-row input::placeholder { color: #5d6b78; }
-.form-row button { font: inherit; font-weight: 600; padding: 11px 18px; border: none; border-radius: 12px; background: var(--tapa); color: #fff; cursor: pointer; white-space: nowrap; }
-.form-row button:hover { background: var(--noche); }
-.form-row button:disabled { opacity: .65; cursor: default; }
-.feedback { margin-top: 10px; min-height: 22px; font-size: 14px; font-weight: 600; }
 .scroll-cue { display: block; width: 44px; margin: 6px auto 0; padding: 4px 2px; }
 .scroll-cue svg { display: block; width: 100%; height: 17px; animation: cue 1.8s ease-in-out infinite; }
 .scroll-cue svg:nth-child(2) { animation-delay: .2s; }
