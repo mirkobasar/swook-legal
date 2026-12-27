@@ -63,13 +63,6 @@ h2 { font-family: 'Chewy', cursive; font-weight: 400; line-height: 1.1; letter-s
 .badge img { display: block; height: 54px; width: auto; }
 .store-badges { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; }
 .store-badges .badge img { height: 54px; }
-.play-badge {
-  display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 16px 0 12px; border: 1px solid #A6A6A6; border-radius: 9px;
-  background: #000; color: #fff; cursor: pointer; text-decoration: none; font: 600 20px/1 'Poppins', sans-serif; text-align: left;
-}
-.play-badge:hover { background: #1a1a1a; }
-.play-badge svg { width: 28px; height: 28px; flex: none; }
-.play-badge small { display: block; font-size: 10px; font-weight: 400; letter-spacing: .2px; margin-bottom: 4px; }
 .hero .store-badges { margin-top: 2px; }
 
 .scroll-cue { display: block; width: 44px; margin: 6px auto 0; padding: 4px 2px; }
@@ -216,14 +209,7 @@ footer a:hover { color: var(--papel); text-decoration: underline; text-underline
   .steps { grid-template-columns: 1fr; gap: 28px; text-align: left; }
   .store-badges { gap: 10px; }
   .store-badges .badge img { height: 46px; }
-  .play-badge { height: 46px; padding: 0 12px 0 10px; gap: 8px; font-size: 17px; border-radius: 8px; }
-  .play-badge svg { width: 23px; height: 23px; }
-  .play-badge small { font-size: 9px; margin-bottom: 3px; }
-  .info-pop { left: 0; transform: none; }
-  .steps li { display: grid; grid-template-columns: 58px 1fr; column-gap: 6px; }
-  .step-n { grid-row: span 2; font-size: 56px; margin: 0; }
-}
-
+  
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .pin.drop .pin-inner { animation: none; }
