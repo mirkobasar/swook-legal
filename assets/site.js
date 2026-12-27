@@ -297,18 +297,14 @@ const PLATFORM = (() => {
 // El paso 1 se adapta al dispositivo. En computadora queda el texto genérico del HTML.
 const STEP_DOWNLOAD = {
   ios: 'Descargala gratis desde el App Store.',
-  android: 'Muy pronto vas a poder descargarla gratis desde Google Play. Anotate y te avisamos.',
+  android: 'Descargala gratis desde Google Play.',
 };
 if (STEP_DOWNLOAD[PLATFORM]) $('step-download').textContent = STEP_DOWNLOAD[PLATFORM];
 
 if (PLATFORM === 'ios') {
   $('panel-download').href = 'https://apps.apple.com/app/id6793781403';
 } else if (PLATFORM === 'android') {
-  $('panel-download').addEventListener('click', (e) => {
-    e.preventDefault();
-    $('android-dialog').querySelector('.feedback').textContent = '';
-    $('android-dialog').showModal();
-  });
+  $('panel-download').href = 'https://play.google.com/store/apps/details?id=com.swook.app';
 } else {
   // Computadora: baja a la sección de descarga y cierra el panel.
   $('panel-download').addEventListener('click', () => { $('panel').hidden = true; });
@@ -389,52 +385,6 @@ new IntersectionObserver((entries) => {
 }, { threshold: 0.3 }).observe($('stats'));
 document.addEventListener('visibilitychange', syncStatsPolling);
 refreshStats();
-
-const androidDialog = $('android-dialog');
-document.querySelectorAll('[data-open-android]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    androidDialog.querySelector('.feedback').textContent = '';
-    androidDialog.showModal();
-  });
-});
-androidDialog.querySelector('.dialog-close').addEventListener('click', () => androidDialog.close());
-// Click en el fondo oscuro cierra el modal.
-androidDialog.addEventListener('click', (e) => {
-  if (e.target !== androidDialog) return;
-  const r = androidDialog.getBoundingClientRect();
-  const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-  if (outside) androidDialog.close();
-});
-
-document.querySelectorAll('.android-form').forEach((form) => {
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const input = form.querySelector('input');
-    const btn = form.querySelector('button');
-    const fb = form.querySelector('.feedback');
-    btn.disabled = true;
-    btn.textContent = 'Anotando…';
-    fb.textContent = '';
-    try {
-      const res = await fetch(`${API}/waitlist/android`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: input.value.trim() }),
-      });
-      if (!res.ok) throw new Error(res.status);
-      const data = await res.json();
-      fb.textContent = data.status === 'already_registered'
-        ? 'Ya estás anotado. Te avisamos cuando salga.'
-        : 'Listo, te avisamos cuando Swook llegue a Android.';
-      input.value = '';
-    } catch {
-      fb.textContent = 'No pudimos anotarte. Revisá el mail y probá de nuevo.';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Anotarme';
-    }
-  });
-});
 
 // ── Salto entre pantallas (solo escritorio) ──────────────────
 // Al dejar de scrollear: si la sección siguiente (o la anterior, al subir) ya ocupa
